@@ -1,0 +1,483 @@
+:root {
+  --paper: #eef2ec;
+  --paper-raised: #ffffff;
+  --ink: #1f2d24;
+  --ink-soft: #4b5c50;
+  --line: #d6ded4;
+  --accent: #c9902e;
+  --accent-dark: #a5741e;
+  --danger: #b3432b;
+  --danger-bg: #fbe9e5;
+  --radius: 10px;
+  --shadow: 0 1px 2px rgba(31, 45, 36, 0.06), 0 4px 14px rgba(31, 45, 36, 0.06);
+  --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  background-image: linear-gradient(var(--line) 1px, transparent 1px);
+  background-size: 100% 2.1rem;
+  color: var(--ink);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+}
+
+.app__header {
+  margin-bottom: 1.75rem;
+  border-bottom: 3px solid var(--ink);
+  padding-bottom: 0.9rem;
+}
+
+.app__header h1 {
+  font-family: var(--font);
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  margin: 0 0 0.25rem;
+}
+
+.app__subtitle {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+
+/* ---------- Form thêm việc ---------- */
+.todo-form {
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.todo-form__row {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.todo-form input,
+.todo-form textarea,
+.filter-bar input,
+.filter-bar select,
+.modal input,
+.modal textarea {
+  font-family: var(--font);
+  font-size: 0.95rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.todo-form__row input {
+  flex: 1;
+}
+
+.todo-form__description {
+  width: 100%;
+  margin-top: 0.6rem;
+  resize: vertical;
+  min-height: 80px;
+}
+
+.todo-form button,
+.pagination button,
+.modal__actions button {
+  font-family: var(--font);
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  padding: 0.6rem 1.1rem;
+  cursor: pointer;
+  background: var(--ink);
+  color: #fff;
+  transition: background 0.15s ease;
+}
+
+.todo-form button:hover,
+.pagination button:not(:disabled):hover {
+  background: var(--accent-dark);
+}
+
+.todo-form button:disabled,
+.pagination button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---------- Bộ lọc ---------- */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.filter-bar__search {
+  flex: 1 1 220px;
+}
+
+.filter-bar select {
+  flex: 1 1 140px;
+}
+
+/* ---------- Danh sách công việc ---------- */
+.todo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.todo-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 0.75rem 0.9rem;
+  box-shadow: var(--shadow);
+}
+
+.todo-item--done {
+  border-left-color: var(--ink-soft);
+  opacity: 0.72;
+}
+
+.todo-item__checkbox input {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: 0.15rem;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.todo-item__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.todo-item__title {
+  margin: 0;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.todo-item--done .todo-item__title {
+  text-decoration: line-through;
+  color: var(--ink-soft);
+}
+
+.todo-item__description {
+  margin: 0.2rem 0 0;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  word-break: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.5;
+}
+
+.todo-item__description-wrapper {
+  position: relative;
+}
+
+.todo-item__description-indicator {
+  color: var(--accent);
+  font-weight: 600;
+  margin-left: 0.2rem;
+}
+
+.todo-item__meta {
+  margin: 0.35rem 0 0;
+  font-size: 0.75rem;
+  color: #8a978c;
+}
+
+.todo-item__actions {
+  display: flex;
+  gap: 0.25rem;
+  flex-shrink: 0;
+}
+
+.btn-icon {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.05rem;
+  padding: 0.25rem;
+  border-radius: 6px;
+}
+
+.btn-icon:hover {
+  background: var(--paper);
+}
+
+.btn-icon:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ---------- Trạng thái tải & lỗi ---------- */
+.empty-state {
+  text-align: center;
+  color: var(--ink-soft);
+  padding: 2rem 0;
+}
+
+.loading-state {
+  text-align: center;
+  color: var(--ink-soft);
+  padding: 2rem 0;
+}
+
+.alert {
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+.alert--error {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border: 1px solid #e6b7ab;
+}
+
+.alert--error button {
+  margin-left: 0.75rem;
+  background: var(--danger);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.3rem 0.7rem;
+  cursor: pointer;
+}
+
+.form-error {
+  color: var(--danger);
+  font-size: 0.85rem;
+  margin: 0.5rem 0 0;
+}
+
+/* ---------- Phân trang ---------- */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.25rem;
+  font-size: 0.88rem;
+}
+
+/* ---------- Modal chỉnh sửa ---------- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(31, 45, 36, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 10;
+}
+
+.modal {
+  background: var(--paper-raised);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+}
+
+.modal h3 {
+  font-family: var(--font);
+  margin-top: 0;
+  font-weight: 700;
+}
+
+.modal label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin: 0.6rem 0 0.25rem;
+}
+
+.modal input,
+.modal textarea {
+  width: 100%;
+  resize: vertical;
+}
+
+/* ---------- Detail Modal ---------- */
+.modal--detail {
+  max-width: 500px;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.75rem;
+}
+
+.modal__header h3 {
+  margin: 0;
+}
+
+.modal__close-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  color: var(--ink-soft);
+  border-radius: 4px;
+}
+
+.modal__close-btn:hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.modal__body {
+  flex: 1;
+  overflow-y: auto;
+  margin-bottom: 1rem;
+  padding-right: 0.5rem;
+}
+
+.detail-section {
+  margin-bottom: 1.25rem;
+}
+
+.detail-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-soft);
+  margin-bottom: 0.4rem;
+}
+
+.detail-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  word-break: break-word;
+  color: var(--ink);
+}
+
+.detail-description {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.75rem;
+  max-height: 300px;
+  overflow-y: auto;
+  line-height: 1.5;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.detail-status {
+  margin: 0;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.detail-status--done {
+  color: var(--accent);
+}
+
+.detail-meta {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+
+.modal__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1.1rem;
+}
+
+.btn-secondary {
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line) !important;
+}
+
+.btn-primary {
+  background: var(--accent) !important;
+}
+
+.btn-primary:hover {
+  background: var(--accent-dark) !important;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 520px) {
+  .todo-form__row {
+    flex-direction: column;
+  }
+
+  .todo-item {
+    flex-wrap: wrap;
+  }
+
+  .filter-bar select,
+  .filter-bar__search {
+    flex: 1 1 100%;
+  }
+
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .modal--detail {
+    max-height: 90vh;
+    max-width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
